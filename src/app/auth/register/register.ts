@@ -31,13 +31,11 @@ export class Register {
     }
     const { name, email, password } = this.registerForm.value;
     this.service.register(name, email, password)
-      .pipe(
-        tap(() => {
-          this.swalSuccess.fire();
-          this.router.navigate(['/auth/login']);
-        })
-      )
       .subscribe({
+        next: () => {
+          this.swalSuccess.fire(),
+          this.router.navigate(['/auth/login']);
+        },
         error: () => this.swalError.fire()
       });
   }
